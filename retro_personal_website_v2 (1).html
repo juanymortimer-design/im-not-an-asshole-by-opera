@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="i'm not an asshole — a little corner of the internet.">
+<title>i'm not an asshole // home</title>
+<style>
+:root{
+  --blue:#245edb;--blue2:#3d8be8;--navy:#123b83;--silver:#d7dce5;
+  --panel:#f3f5fa;--ink:#18243b;--link:#0645ad;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--ink);font:13px Tahoma,Verdana,Arial,sans-serif;
+  background-color:#1768a8;
+  background-image:radial-gradient(ellipse at 20% 10%,#65b6e9 0,transparent 40%),
+    linear-gradient(135deg,#0b4d8c,#2b8fc4 55%,#0b3977);
+  background-attachment:fixed;
+}
+a{color:var(--link)} a:hover{color:#d04400}
+.desktop{max-width:1040px;margin:24px auto 50px;padding:0 14px}
+.window{
+  background:var(--silver);border:1px solid #0b2e70;border-radius:8px 8px 3px 3px;
+  box-shadow:0 14px 35px #001b4770, inset 1px 1px #fff;overflow:hidden;
+}
+.titlebar{
+  min-height:34px;padding:7px 9px;color:white;font-weight:bold;letter-spacing:.2px;
+  background:linear-gradient(180deg,#5aa5f5 0%,#2675d7 45%,#1453b5 100%);
+  text-shadow:1px 1px #173c7a;display:flex;align-items:center;justify-content:space-between;
+}
+.title-left{display:flex;gap:8px;align-items:center}
+.tiny-icon{width:16px;height:16px;border-radius:3px;background:linear-gradient(135deg,#fff,#a8d8ff);border:1px solid #e8f5ff;display:inline-block}
+.window-controls{display:flex;gap:3px}
+.window-controls span{width:19px;height:18px;border:1px solid #fff9;border-radius:3px;text-align:center;line-height:16px;background:linear-gradient(#83c2ff,#1761c7);font-size:12px}
+.toolbar{background:linear-gradient(#fff,#e6eaf2);padding:7px 12px;border-bottom:1px solid #aab4c4;color:#43516a}
+.toolbar b{color:#1b4f9c}
+.page{padding:14px;background:linear-gradient(135deg,#e8f2ff,#f8faff 55%,#e5edf9)}
+.hero{
+  padding:20px 18px;border:1px solid #8ba9d3;background:linear-gradient(110deg,#fff,#dcecff);
+  box-shadow:inset 0 0 0 1px white;margin-bottom:12px;position:relative;
+}
+.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 7px;color:#174b9b;text-shadow:1px 1px white}
+.hero p{margin:0;font-size:14px}
+.hero .tag{display:inline-block;margin-top:12px;padding:4px 8px;background:#fff;border:1px solid #9cb5d6;color:#31547f}
+.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:12px}
+.panel{background:#fff;border:1px solid #9eacc0;box-shadow:inset 1px 1px #fff;margin-bottom:12px}
+.panel-head{padding:7px 9px;color:white;font-weight:bold;background:linear-gradient(#6eaceb,#286ac4);border-bottom:1px solid #174d9b}
+.panel-body{padding:10px}
+.nav a{display:block;padding:7px 8px;margin:3px 0;text-decoration:none;background:linear-gradient(#fff,#e9eef7);border:1px solid #c3ccda;color:#174b8d}
+.nav a:hover{background:#d9eaff;border-color:#78a5dd}
+.nav a:before{content:"▸ ";color:#e08a20}
+.badge{display:inline-block;padding:3px 6px;background:#fff5cc;border:1px solid #e1c46d;color:#72520b;font-size:11px}
+.section{scroll-margin-top:12px;margin-bottom:12px}
+.section h2{font-size:17px;margin:0 0 9px;color:#164b94;border-bottom:1px solid #b7c9e1;padding-bottom:6px}
+.section p{line-height:1.55}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{border:1px solid #bdc9da;background:linear-gradient(#fff,#f0f4fa);padding:10px;min-height:78px}
+.tile h3{margin:0 0 5px;font-size:13px;color:#174b8d}
+.mini{font-size:11px;color:#65748b}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gallery-box{aspect-ratio:1.25;border:1px solid #a8b7cc;background:repeating-linear-gradient(45deg,#edf4ff,#edf4ff 8px,#dce9fa 8px,#dce9fa 16px);display:grid;place-items:center;text-align:center;color:#55749e;padding:8px}
+.gallery-box strong{font-size:22px;display:block}
+input,textarea{font:13px Tahoma,Verdana,sans-serif;border:1px solid #8b9bb1;padding:7px;background:white;width:100%;color:#18243b}
+textarea{resize:vertical;min-height:70px}
+button{font:13px Tahoma,Verdana,sans-serif;padding:6px 13px;border:1px solid #6688b5;border-radius:3px;background:linear-gradient(#fff,#dce8f8);color:#174b8d;cursor:pointer}
+button:hover{background:linear-gradient(#fff,#c9def8)}
+.guest-entry{padding:8px;margin-top:8px;border:1px solid #d0d9e6;background:#f8faff}
+.guest-entry b{color:#174b8d}
+.status{margin-top:10px;padding:6px 8px;background:#e5efff;border:1px solid #b3c8e5;color:#34577f;font-size:11px}
+.footer{text-align:center;color:#eaf5ff;text-shadow:1px 1px #16406b;font-size:11px;margin-top:13px;line-height:1.8}
+.footer a{color:white}
+hr{border:0;border-top:1px solid #d2dceb;margin:10px 0}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop{margin-top:10px}.page{padding:9px}}
+</style>
+</head>
+<body>
+<div class="desktop">
+  <div class="window">
+    <div class="titlebar">
+      <div class="title-left"><span class="tiny-icon"></span> i'm not an asshole — Internet Explorer</div>
+      <div class="window-controls"><span>_</span><span>□</span><span>×</span></div>
+    </div>
+    <div class="toolbar">File　 Edit　 View　 Favorites　 Tools　 Help　 <span style="float:right">🔒 <b>My little corner of the internet</b></span></div>
+    <main class="page">
+      <header class="hero">
+        <span class="badge">★ PERSONAL HOMEPAGE ★</span>
+        <h1>i'm not an asshole</h1>
+        <p>Welcome to my little corner of the internet. Have a look around!</p>
+        <span class="tag">Best viewed with curiosity ✦ Since whenever</span>
+      </header>
+      <div class="layout">
+        <aside>
+          <div class="panel">
+            <div class="panel-head">Navigation</div>
+            <div class="panel-body nav">
+              <a href="#about">About Me</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a>
+              <a href="#message">What I Mean</a><a href="#signals">Safe Words / Signals</a><a href="#guestbook">Guestbook</a><a href="#links">Links</a><a href="#updates">Updates / News</a>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">Currently</div>
+            <div class="panel-body">
+              <p><b>Status:</b> <span class="badge">ONLINE-ish</span></p>
+              <p><b>Listening to:</b><br>something on repeat</p>
+              <p><b>Doing:</b><br>building this website</p>
+              <hr><span class="mini">A work in progress. Check back later!</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">Site buttons</div>
+            <div class="panel-body mini">[ your button here ]<br><br>[ 88×31 badge ]<br><br>Feel free to customize these.</div>
+          </div>
+        </aside>
+        <div>
+          <section class="panel section" id="about">
+            <div class="panel-head">01 // About Me</div>
+            <div class="panel-body">
+              <h2>Hey, welcome!</h2>
+              <p>I'm the person behind this page. This is where I can share a bit about myself, the things I like, and whatever I'm working on.</p>
+              <p>I'm into games, creative projects, internet oddities, and making things just because I can. This page is still being put together, so expect things to change.</p>
+              <span class="badge">Thanks for stopping by!</span>
+            </div>
+          </section>
+          <section class="panel section" id="message">
+            <div class="panel-head">02 // What I'm Really Trying to Say</div>
+            <div class="panel-body">
+              <h2>Please don't assume the worst</h2>
+              <p>Sometimes I can come across as mean, rude, or harsher than I actually mean to be. The way I phrase something or the tone I use doesn't always communicate what I'm trying to say.</p>
+              <p>I'm not trying to hurt anyone or make them feel bad. If something I say bothers you, I want you to feel comfortable telling me. I may not realize how it sounded from your side.</p>
+              <p><b>You don't have to brush it off or pretend it's okay.</b> I'd rather understand what happened, listen, and try to do better. I won't get everything right every time, but I do care about how I treat people.</p>
+              <span class="badge">Honesty is welcome. Disrespect isn't the goal.</span>
+            </div>
+          </section>
+          <section class="panel section" id="signals">
+            <div class="panel-head">03 // Safe Words / Signals</div>
+            <div class="panel-body">
+              <h2>Let me know if I've gone too far</h2>
+              <p>You can use the examples below, or choose words that feel more natural to you. You don't need a special code word, though — saying plainly that something bothered you is always okay.</p>
+              <form id="signalForm">
+                <label for="signalStop"><b>Stop signal</b> — I need you to stop this conversation or topic.</label>
+                <input id="signalStop" maxlength="24" value="RED" required>
+                <label for="signalSlow" style="display:block;margin-top:9px"><b>Slow-down signal</b> — That came across badly; please ease up.</label>
+                <input id="signalSlow" maxlength="24" value="YELLOW" required>
+                <label for="signalOkay" style="display:block;margin-top:9px"><b>Okay signal</b> — We're good; no issue right now.</label>
+                <input id="signalOkay" maxlength="24" value="GREEN" required>
+                <p><button type="submit">Save my signal words</button> <button type="button" id="resetSignals">Reset examples</button></p>
+                <div id="signalStatus" class="status" aria-live="polite">You can change these to words or short phrases that work for you.</div>
+              </form>
+              <div class="status">These settings are saved only in this browser on this device. They are not sent to me or shared with the site owner. To use a signal, tell me the word or phrase directly wherever we're talking.</div>
+            </div>
+          </section>
+          <section class="panel section" id="projects">
+            <div class="panel-head">04 // Projects</div>
+            <div class="panel-body">
+              <div class="cards">
+                <div class="tile"><h3>Roblox projects</h3><p class="mini">Experiences, characters, builds, and experiments.</p></div>
+                <div class="tile"><h3>Creative stuff</h3><p class="mini">Ideas, designs, stories, and other things in progress.</p></div>
+                <div class="tile"><h3>Side projects</h3><p class="mini">Little experiments that may or may not become something.</p></div>
+                <div class="tile"><h3>More soon...</h3><p class="mini">This space is reserved for future projects.</p></div>
+              </div>
+            </div>
+          </section>
+          <section class="panel section" id="gallery">
+            <div class="panel-head">05 // Gallery</div>
+            <div class="panel-body">
+              <p class="mini">A tiny gallery. Replace these placeholders with your own pictures or artwork.</p>
+              <div class="gallery">
+                <div class="gallery-box"><div><strong>▧</strong>Image 01</div></div>
+                <div class="gallery-box"><div><strong>✧</strong>Image 02</div></div>
+                <div class="gallery-box"><div><strong>▣</strong>Image 03</div></div>
+              </div>
+            </div>
+          </section>
+          <section class="panel section" id="guestbook">
+            <div class="panel-head">06 // Guestbook</div>
+            <div class="panel-body">
+              <p>Leave a little hello! This demo guestbook saves entries only in this browser on this device.</p>
+              <form id="guestForm">
+                <label for="guestName">Name / nickname</label><input id="guestName" maxlength="24" placeholder="Your nickname" required>
+                <label for="guestMessage" style="display:block;margin-top:8px">Message</label><textarea id="guestMessage" maxlength="180" placeholder="Write a friendly message..." required></textarea>
+                <p><button type="submit">Sign guestbook</button></p>
+              </form>
+              <div id="entries"><div class="guest-entry"><b>Site owner</b><div class="mini">Welcome to the guestbook! Be kind ✦</div></div></div>
+              <div class="status">Privacy note: entries stay in this browser. This is not a public, shared guestbook.</div>
+            </div>
+          </section>
+          <section class="panel section" id="links">
+            <div class="panel-head">07 // Links</div>
+            <div class="panel-body">
+              <p>Places around the web:</p>
+              <ul>
+                <li><a href="#projects">My projects</a> — things I'm making</li>
+                <li><a href="#gallery">Gallery</a> — pictures and artwork</li>
+                <li><a href="#updates">Latest updates</a> — what's new here</li>
+              </ul>
+              <p class="mini">Add your public profile links here when you're ready. Avoid posting private contact details.</p>
+            </div>
+          </section>
+          <section class="panel section" id="updates">
+            <div class="panel-head">08 // Updates / News</div>
+            <div class="panel-body">
+              <div class="guest-entry"><b>November 29, 2026</b><div>Website opened! The first version is online (well, locally for now).</div></div>
+              <div class="guest-entry"><b>Coming soon</b><div>More projects, gallery images, and personal updates.</div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="footer">© 2026 i'm not an asshole · Made with a little nostalgia<br>Thanks for visiting! <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></div>
+</div>
+<script>
+const form=document.getElementById('guestForm');
+const entries=document.getElementById('entries');
+form.addEventListener('submit',function(event){
+  event.preventDefault();
+  const name=document.getElementById('guestName').value.trim();
+  const message=document.getElementById('guestMessage').value.trim();
+  if(!name||!message)return;
+  const entry=document.createElement('div');
+  entry.className='guest-entry';
+  const author=document.createElement('b'); author.textContent=name;
+  const body=document.createElement('div'); body.textContent=message;
+  entry.append(author,body); entries.prepend(entry); form.reset();
+});
+
+const signalForm=document.getElementById('signalForm');
+const signalStatus=document.getElementById('signalStatus');
+const signalIds=['signalStop','signalSlow','signalOkay'];
+function loadSignals(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('personalSiteSignals')||'null');
+    if(saved) signalIds.forEach((id,index)=>{if(typeof saved[index]==='string')document.getElementById(id).value=saved[index];});
+  }catch(error){ /* local storage may be unavailable */ }
+}
+signalForm.addEventListener('submit',function(event){
+  event.preventDefault();
+  const values=signalIds.map(id=>document.getElementById(id).value.trim());
+  if(values.some(value=>!value)){signalStatus.textContent='Please fill in all three signals.';return;}
+  try{
+    localStorage.setItem('personalSiteSignals',JSON.stringify(values));
+    signalStatus.textContent='Your signal words are saved in this browser.';
+  }catch(error){
+    signalStatus.textContent='Your browser could not save these settings. You can still use the words you entered while this page stays open.';
+  }
+});
+document.getElementById('resetSignals').addEventListener('click',function(){
+  signalIds.forEach((id,index)=>document.getElementById(id).value=['RED','YELLOW','GREEN'][index]);
+  try{localStorage.removeItem('personalSiteSignals');}catch(error){}
+  signalStatus.textContent='The example signals have been restored.';
+});
+loadSignals();
+
+</script>
+</body>
+</html>
